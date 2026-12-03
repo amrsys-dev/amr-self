@@ -30,7 +30,7 @@ const APPS: Record<string, { title: string; home: string; returnUrl: string; ext
   self: { title: "SELF", home: "https://self.amrsys.net/", returnUrl: "https://self.amrsys.net/api/auth/amrid" },
   cut: { title: "AMR Cut", home: "https://cut.amrsys.net/", returnUrl: "https://cut.amrsys.net/" },
   safar: { title: "AMR Safar", home: "https://safar.amrsys.net/", returnUrl: "https://safar.amrsys.net/api/auth/amrid" },
-  hostel: { title: "AMR Hostel", home: "https://hostel.amrsys.net/", returnUrl: "https://hostel.amrsys.net/api/auth/amrid", extraReturnUrls: ["https://hostel-preview.amrsys.net/api/auth/amrid"] },
+  hostel: { title: "AMR Rooms", home: "https://rooms.amrsys.net/", returnUrl: "https://rooms.amrsys.net/api/auth/amrid", extraReturnUrls: ["https://hostel.amrsys.net/api/auth/amrid", "https://hostel-preview.amrsys.net/api/auth/amrid"] },
 };
 
 const T: Record<string, Record<string, string>> = {

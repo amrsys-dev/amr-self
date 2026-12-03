@@ -15,7 +15,7 @@ export async function hostelSubs(
   sub: string,
   nick: string,
   secret: string | undefined = process.env.AMR_ID_HOSTEL_SECRET,
-  base = "https://hostel.amrsys.net",
+  base = "https://rooms.amrsys.net",
   fetchFn: typeof fetch = fetch,
 ): Promise<HostelSub[] | null> {
   if (!secret || secret.length < 32) return null;

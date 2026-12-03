@@ -41,9 +41,9 @@ export const CONNECT_APPS: Record<string, ConnectApp> = {
   },
   hostel: {
     id: "hostel",
-    title: "AMR Hostel",
-    returnUrl: "https://hostel.amrsys.net/api/auth/amrid",
-    extraReturnUrls: ["https://hostel-preview.amrsys.net/api/auth/amrid"], // без *.vercel.app
+    title: "AMR Rooms", // 04.12.2026: Hostel → AMR Rooms, новый адрес rooms.amrsys.net (старый тоже принимаем)
+    returnUrl: "https://rooms.amrsys.net/api/auth/amrid",
+    extraReturnUrls: ["https://hostel.amrsys.net/api/auth/amrid", "https://hostel-preview.amrsys.net/api/auth/amrid"], // без *.vercel.app
     secretEnv: "AMR_ID_HOSTEL_SECRET",
   },
 };
