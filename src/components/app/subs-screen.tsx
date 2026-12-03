@@ -11,7 +11,7 @@ type Sub = { app: string; plan: string; until: number | null; trial: boolean; tr
 const APPS: { id: string; name: string; icon: string; url: string; noteKey?: string }[] = [
   { id: "safar", name: "Safar", icon: "/apps/safar.webp", url: "https://safar.amrsys.net/" },
   { id: "cut", name: "AMR Cut", icon: "/apps/cut.webp", url: "https://cut.amrsys.net/" },
-  { id: "hostel", name: "Hostel", icon: "/apps/hostel.webp", url: "https://hostel.amrsys.net/owner" },
+  { id: "hostel", name: "AMR Rooms", icon: "/apps/hostel.webp", url: "https://rooms.amrsys.net/owner" },
   { id: "self", name: "SELF", icon: "/apps/self.webp", url: "https://self.amrsys.net/", noteKey: "subs_free_all" },
 ];
 const PLAN_NAME: Record<string, string> = { pro: "Pro", business: "Business" };

@@ -11,7 +11,7 @@ export function adminSig(secret: string, action: string, body: string, exp: numb
 
 export const ADMIN_APPS = {
   safar: { base: "https://safar.amrsys.net", secretEnv: "AMR_ID_SAFAR_SECRET" },
-  hostel: { base: "https://hostel.amrsys.net", secretEnv: "AMR_ID_HOSTEL_SECRET" },
+  hostel: { base: "https://rooms.amrsys.net", secretEnv: "AMR_ID_HOSTEL_SECRET" },
 } as const;
 export type AdminApp = keyof typeof ADMIN_APPS;
 

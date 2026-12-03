@@ -25,7 +25,7 @@ type Stats = {
 export const ADMIN_APP_LIST = [
   ["amrid", "AMR ID", "id"],
   ["safar", "Safar", "safar"],
-  ["hostel", "Hostel", "hostel"],
+  ["hostel", "AMR Rooms", "hostel"],
   ["cut", "AMR Cut", "cut"],
   ["bazar", "AMR Market", "bazar"],
   ["self", "SELF", "self"],
@@ -161,7 +161,7 @@ function AppPage({ id, st }: { id: AdminAppId; st: Stats }) {
       <>
         {st.hostel ? (
           <div className="group">
-            <div className="lab">Хостелы</div>
+            <div className="lab">Жильё</div>
             <div className="card adm-grid">
               <Num n={st.hostel.hostels} l="хостелов" />
               <Num n={st.hostel.active} l="с подпиской" />
@@ -178,7 +178,7 @@ function AppPage({ id, st }: { id: AdminAppId; st: Stats }) {
         <div className="group">
           <div className="lab">Подписки владельцев</div>
           <div className="card pad0 set-list">
-            <a className="set-row" href="https://hostel.amrsys.net/admin">
+            <a className="set-row" href="https://rooms.amrsys.net/admin">
               <img className="set-appic" src="/apps/hostel.webp" alt="" width={32} height={32} />
               <span className="set-label">Управление хостелами</span>
               <span className="set-chev" aria-hidden="true">›</span>
