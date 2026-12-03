@@ -573,9 +573,13 @@ export async function handleOtp(request: Request): Promise<Response> {
     await getStores().kv.delete(otpKey(body.data.otpId));
     return json({ error: "too_many_attempts" }, 429);
   }
+  // 03.12.2026 (аудит): попытка засчитывается ДО проверки кода и атомарно (compareAndSet) - иначе пачка
+  // одновременных запросов читала один и тот же счётчик и могла перебрать больше кодов, чем OTP_MAX_ATTEMPTS.
+  pending.otp.attempts += 1;
+  if (!(await getStores().kv.compareAndSet(otpKey(body.data.otpId), raw, JSON.stringify(pending), otpPutTtl()))) {
+    return json({ error: "invalid_code" }, 401);
+  }
   if (!otpMatches(body.data.code, pending.otp)) {
-    pending.otp.attempts += 1;
-    await getStores().kv.put(otpKey(body.data.otpId), JSON.stringify(pending), otpPutTtl());
     return json({ error: "invalid_code" }, 401);
   }
   let user: UserRecord;
@@ -813,6 +817,7 @@ export async function handleMePatch(request: Request): Promise<Response> {
   if (body.data.findable !== undefined) {
     user.findable = body.data.findable;
     if (user.findable) await getStores().kv.put(findKey(user.dataId ?? user.nick), user.nick);
+    else await getStores().kv.delete(findKey(user.dataId ?? user.nick)); // 03.12.2026: выключил - сразу убрать из поиска
     else await getStores().kv.delete(findKey(user.dataId ?? user.nick));
   }
   if (body.data.displayName !== undefined) {
@@ -1371,9 +1376,13 @@ export async function handleOtpChannel(request: Request): Promise<Response> {
     await getStores().kv.delete(otpKey(body.data.otpId));
     return json({ error: "too_many_attempts" }, 429);
   }
+  // 03.12.2026 (аудит): попытка засчитывается ДО проверки кода и атомарно (compareAndSet) - иначе пачка
+  // одновременных запросов читала один и тот же счётчик и могла перебрать больше кодов, чем OTP_MAX_ATTEMPTS.
+  pending.otp.attempts += 1;
+  if (!(await getStores().kv.compareAndSet(otpKey(body.data.otpId), raw, JSON.stringify(pending), otpPutTtl()))) {
+    return json({ error: "invalid_code" }, 401);
+  }
   if (!otpMatches(body.data.code, pending.otp)) {
-    pending.otp.attempts += 1;
-    await getStores().kv.put(otpKey(body.data.otpId), JSON.stringify(pending), otpPutTtl());
     return json({ error: "invalid_code" }, 401);
   }
   if (contact.kind === "telegram") user.otp.telegram = telegramFromUserInput(contact.value, true);
