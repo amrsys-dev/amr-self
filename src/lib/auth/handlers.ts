@@ -817,7 +817,6 @@ export async function handleMePatch(request: Request): Promise<Response> {
   if (body.data.findable !== undefined) {
     user.findable = body.data.findable;
     if (user.findable) await getStores().kv.put(findKey(user.dataId ?? user.nick), user.nick);
-    else await getStores().kv.delete(findKey(user.dataId ?? user.nick)); // 03.12.2026: выключил - сразу убрать из поиска
     else await getStores().kv.delete(findKey(user.dataId ?? user.nick));
   }
   if (body.data.displayName !== undefined) {
