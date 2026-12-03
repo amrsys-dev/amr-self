@@ -77,11 +77,18 @@ export function contactHref(c: Contact): string | null {
       return `https://boosty.to/${encodeURIComponent(v.replace(/^@/, ""))}`;
     case "telegram":
       if (/^https:\/\/(?:www\.)?(?:t\.me|telegram\.me)\//i.test(v)) return v;
+      // 03.12.2026 (Мурад): многие в Telegram без ника - только номер. Номер → t.me/+<международный номер>
+      {
+        const tel = intlPhone(v);
+        if (tel) return `https://t.me/+${tel}`;
+      }
       return `https://t.me/${encodeURIComponent(v.replace(/^@/, ""))}`;
     case "whatsapp":
       if (/^https:\/\/(?:wa\.me|api\.whatsapp\.com|chat\.whatsapp\.com)\//i.test(v)) return v;
       // The number is used only in the link; it is not printed on the card.
       {
+        const tel = intlPhone(v);
+        if (tel) return `https://wa.me/${tel}`;
         const digits = v.replace(/[^\d]/g, "");
         return digits.length >= 6 && digits.length <= 15 ? `https://wa.me/${digits}` : null;
       }
@@ -188,4 +195,18 @@ export function isHttpsUrl(value: string): boolean {
   } catch {
     return false;
   }
+}
+
+/** Номер телефона из поля (с «+», пробелами, дефисами) → международный без «+».
+ *  Саудовский местный 05XXXXXXXX → 9665XXXXXXXX. Не номер (есть буквы) → null. */
+export function intlPhone(v: string): string | null {
+  const t = v.trim();
+  if (!/^\+?[\d\s()-]{7,22}$/.test(t)) return null;
+  let d = t.replace(/\D/g, "");
+  if (!t.startsWith("+")) {
+    if (/^05\d{8}$/.test(d)) d = `966${d.slice(1)}`;
+    else if (/^5\d{8}$/.test(d)) d = `966${d}`;
+    else if (d.startsWith("00")) d = d.slice(2);
+  }
+  return d.length >= 8 && d.length <= 15 ? d : null;
 }
