@@ -104,7 +104,8 @@ export function contactHref(c: Contact): string | null {
     case "snapchat":
       return `https://www.snapchat.com/add/${encodeURIComponent(v)}`;
     case "imo":
-      return v.startsWith("http") ? v : `https://imo.im/${encodeURIComponent(v)}`;
+      // 03.12.2026 (аудит): только https, иначе - ник на imo.im
+      return isHttpsUrl(v) ? v : `https://imo.im/${encodeURIComponent(v.replace(/^https?:\/\//i, ""))}`;
     case "instagram":
       if (/^https:\/\/(?:www\.)?instagram\.com\//i.test(v)) return v;
       return `https://instagram.com/${encodeURIComponent(v.replace(/^@/, ""))}`;
