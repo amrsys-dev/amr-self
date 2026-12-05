@@ -23,6 +23,7 @@ import { Route as ApiEntitlementRouteImport } from './routes/api/entitlement'
 import { Route as ApiCloudRouteImport } from './routes/api/cloud'
 import { Route as ApiAdminStatsRouteImport } from './routes/api/admin/stats'
 import { Route as ApiAdminDriverSubRouteImport } from './routes/api/admin/driver-sub'
+import { Route as ApiAdminOwnerSubRouteImport } from './routes/api/admin/owner-sub'
 import { Route as ApiAdminPlanRouteImport } from './routes/api/admin/plan'
 import { Route as ApiAuthAmridRouteImport } from './routes/api/auth/amrid'
 import { Route as ApiAuthOtpRouteImport } from './routes/api/auth/otp'
@@ -112,6 +113,11 @@ const ApiEntitlementRoute = ApiEntitlementRouteImport.update({
 const ApiAdminStatsRoute = ApiAdminStatsRouteImport.update({
   id: '/api/admin/stats',
   path: '/api/admin/stats',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminOwnerSubRoute = ApiAdminOwnerSubRouteImport.update({
+  id: '/api/admin/owner-sub',
+  path: '/api/admin/owner-sub',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ApiAdminDriverSubRoute = ApiAdminDriverSubRouteImport.update({
@@ -260,6 +266,7 @@ export interface FileRoutesByFullPath {
   '/api/cloud': typeof ApiCloudRoute
   '/api/admin/stats': typeof ApiAdminStatsRoute
   '/api/admin/driver-sub': typeof ApiAdminDriverSubRoute
+  '/api/admin/owner-sub': typeof ApiAdminOwnerSubRoute
   '/api/admin/plan': typeof ApiAdminPlanRoute
   '/api/auth/amrid': typeof ApiAuthAmridRoute
   '/api/auth/otp': typeof ApiAuthOtpRoute
@@ -301,6 +308,7 @@ export interface FileRoutesByTo {
   '/api/cloud': typeof ApiCloudRoute
   '/api/admin/stats': typeof ApiAdminStatsRoute
   '/api/admin/driver-sub': typeof ApiAdminDriverSubRoute
+  '/api/admin/owner-sub': typeof ApiAdminOwnerSubRoute
   '/api/admin/plan': typeof ApiAdminPlanRoute
   '/api/auth/amrid': typeof ApiAuthAmridRoute
   '/api/auth/otp': typeof ApiAuthOtpRoute
@@ -343,6 +351,7 @@ export interface FileRoutesById {
   '/api/cloud': typeof ApiCloudRoute
   '/api/admin/stats': typeof ApiAdminStatsRoute
   '/api/admin/driver-sub': typeof ApiAdminDriverSubRoute
+  '/api/admin/owner-sub': typeof ApiAdminOwnerSubRoute
   '/api/admin/plan': typeof ApiAdminPlanRoute
   '/api/auth/amrid': typeof ApiAuthAmridRoute
   '/api/auth/otp': typeof ApiAuthOtpRoute
@@ -386,6 +395,7 @@ export interface FileRouteTypes {
     | '/api/cloud'
     | '/api/admin/stats'
     | '/api/admin/driver-sub'
+    | '/api/admin/owner-sub'
     | '/api/admin/plan'
     | '/api/auth/amrid'
     | '/api/auth/otp'
@@ -427,6 +437,7 @@ export interface FileRouteTypes {
     | '/api/cloud'
     | '/api/admin/stats'
     | '/api/admin/driver-sub'
+    | '/api/admin/owner-sub'
     | '/api/admin/plan'
     | '/api/auth/amrid'
     | '/api/auth/otp'
@@ -468,6 +479,7 @@ export interface FileRouteTypes {
     | '/api/cloud'
     | '/api/admin/stats'
     | '/api/admin/driver-sub'
+    | '/api/admin/owner-sub'
     | '/api/admin/plan'
     | '/api/auth/amrid'
     | '/api/auth/otp'
@@ -510,6 +522,7 @@ export interface RootRouteChildren {
   ApiCloudRoute: typeof ApiCloudRoute
   ApiAdminStatsRoute: typeof ApiAdminStatsRoute
   ApiAdminDriverSubRoute: typeof ApiAdminDriverSubRoute
+  ApiAdminOwnerSubRoute: typeof ApiAdminOwnerSubRoute
   ApiAdminPlanRoute: typeof ApiAdminPlanRoute
   ApiAuthAmridRoute: typeof ApiAuthAmridRoute
   ApiAuthOtpRoute: typeof ApiAuthOtpRoute
@@ -628,6 +641,13 @@ declare module '@tanstack/react-router' {
       path: '/api/admin/stats'
       fullPath: '/api/admin/stats'
       preLoaderRoute: typeof ApiAdminStatsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/owner-sub': {
+      id: '/api/admin/owner-sub'
+      path: '/api/admin/owner-sub'
+      fullPath: '/api/admin/owner-sub'
+      preLoaderRoute: typeof ApiAdminOwnerSubRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/api/admin/driver-sub': {
@@ -830,6 +850,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiCloudRoute: ApiCloudRoute,
   ApiAdminStatsRoute: ApiAdminStatsRoute,
   ApiAdminDriverSubRoute: ApiAdminDriverSubRoute,
+  ApiAdminOwnerSubRoute: ApiAdminOwnerSubRoute,
   ApiAdminPlanRoute: ApiAdminPlanRoute,
   ApiAuthAmridRoute: ApiAuthAmridRoute,
   ApiAuthOtpRoute: ApiAuthOtpRoute,
