@@ -259,7 +259,7 @@ function DriverSub() {
     setBusy(true);
     const r = await api<{ ok?: boolean; car?: string | null; seats?: number; until?: string | null; error?: string }>("/api/admin/driver-sub", {
       method: "POST",
-      body: JSON.stringify({ app, who: who.trim(), days: Number(days) }),
+      body: JSON.stringify({ who: who.trim(), days: Number(days) }),
     });
     setBusy(false);
     if (!r.ok) return setMsg(r.status === 404 ? "Такого водителя нет: пусть сначала откроет Safar и укажет машину" : "Не сохранилось");
@@ -297,7 +297,7 @@ function OwnerSub({ app = "hostel" }: { app?: "hostel" | "bazar" }) {
     setBusy(true);
     const r = await api<{ ok?: boolean; hostels?: { name: string; until: string | null }[]; error?: string }>("/api/admin/owner-sub", {
       method: "POST",
-      body: JSON.stringify({ who: who.trim(), days: Number(days) }),
+      body: JSON.stringify({ app, who: who.trim(), days: Number(days) }),
     });
     setBusy(false);
     if (!r.ok) return setMsg(r.status === 404 ? (market ? "У этого ника нет витрины в AMR Market: пусть сначала откроет витрину" : "У этого ника нет жилья в AMR Rooms: пусть сначала добавит жильё или подтвердит своё объявление") : "Не сохранилось");
