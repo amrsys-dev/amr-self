@@ -11,8 +11,9 @@ export type ConnectApp = { id: string; title: string; returnUrl: string; extraRe
 export const CONNECT_APPS: Record<string, ConnectApp> = {
   bazar: {
     id: "bazar",
-    title: "AMR Market",
-    returnUrl: "https://bazar.amrsys.net/api/auth/amrid",
+    title: "AMR Market", // 05.12.2026: новый адрес market.amrsys.net (старый тоже принимаем)
+    returnUrl: "https://market.amrsys.net/api/auth/amrid",
+    extraReturnUrls: ["https://bazar.amrsys.net/api/auth/amrid"],
     secretEnv: "AMR_ID_BAZAR_SECRET",
   },
   self: {
