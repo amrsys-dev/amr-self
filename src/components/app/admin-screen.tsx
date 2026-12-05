@@ -175,16 +175,7 @@ function AppPage({ id, st }: { id: AdminAppId; st: Stats }) {
         ) : (
           <p className="hint">Hostel не ответил</p>
         )}
-        <div className="group">
-          <div className="lab">Подписки владельцев</div>
-          <div className="card pad0 set-list">
-            <a className="set-row" href="https://rooms.amrsys.net/admin">
-              <img className="set-appic" src="/apps/hostel.webp" alt="" width={32} height={32} />
-              <span className="set-label">Управление хостелами</span>
-              <span className="set-chev" aria-hidden="true">›</span>
-            </a>
-          </div>
-        </div>
+        <OwnerSub />
       </>
     );
   if (id === "cut")
@@ -283,6 +274,42 @@ function DriverSub() {
           <option value="30">+30 дней</option>
           <option value="60">+60 дней</option>
           <option value="90">+90 дней</option>
+          <option value="0">Выключить</option>
+        </select>
+        <button className="btn p" type="button" disabled={busy} onClick={() => void save()}>Сохранить подписку</button>
+        {msg ? <p className="hint" role="status">{msg}</p> : null}
+      </div>
+    </div>
+  );
+}
+
+/** 05.12.2026 (Мурад): подписка хозяина AMR Rooms - здесь, в общей админке, как у водителей Safar. Ник AMR ID и срок. */
+function OwnerSub() {
+  const [who, setWho] = useState("");
+  const [days, setDays] = useState("30");
+  const [msg, setMsg] = useState("");
+  const [busy, setBusy] = useState(false);
+  async function save() {
+    if (!who.trim()) return setMsg("Введите ник AMR ID хозяина");
+    setBusy(true);
+    const r = await api<{ ok?: boolean; hostels?: { name: string; until: string | null }[]; error?: string }>("/api/admin/owner-sub", {
+      method: "POST",
+      body: JSON.stringify({ who: who.trim(), days: Number(days) }),
+    });
+    setBusy(false);
+    if (!r.ok) return setMsg(r.status === 404 ? "У этого ника нет жилья в AMR Rooms: пусть сначала добавит жильё или подтвердит своё объявление" : "Не сохранилось");
+    const list = (r.data.hostels ?? []).map((h) => `${h.name}${h.until ? ` до ${new Date(h.until).toLocaleDateString("ru-RU", { timeZone: "Asia/Riyadh" })}` : " - выключено"}`);
+    setMsg(`Готово: ${list.join(" · ")}`);
+  }
+  return (
+    <div className="group">
+      <div className="lab">Выдать подписку хозяину жилья</div>
+      <div className="card adm-plans">
+        <input className="in" placeholder="ник AMR ID, например ali.amr" value={who} onChange={(e) => setWho(e.target.value)} autoCapitalize="none" spellCheck={false} />
+        <select className="in" value={days} onChange={(e) => setDays(e.target.value)} aria-label="Срок">
+          <option value="30">+30 дней</option>
+          <option value="90">+90 дней</option>
+          <option value="365">+365 дней</option>
           <option value="0">Выключить</option>
         </select>
         <button className="btn p" type="button" disabled={busy} onClick={() => void save()}>Сохранить подписку</button>
