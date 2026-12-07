@@ -9,6 +9,7 @@ export function isRtl(lang: Lang): boolean {
 const t = {
   ru: {
     app: "AMR ID",
+    st_founder: "Основатель AMR Ecosystem",
     rep_trips1: "поездка",
     rep_trips2: "поездки",
     rep_show: "Значки приложений на визитке",
@@ -275,6 +276,7 @@ const t = {
   },
   ar: {
     app: "AMR ID",
+    st_founder: "مؤسس AMR Ecosystem",
     rep_trips1: "رحلة",
     rep_trips2: "رحلات",
     rep_show: "شارات التطبيقات على البطاقة",
@@ -523,6 +525,7 @@ const t = {
   },
   uz: {
     app: "AMR ID",
+    st_founder: "AMR Ecosystem asoschisi",
     rep_trips1: "safar",
     rep_trips2: "safar",
     rep_show: "Kartada ilova belgilari",
@@ -771,6 +774,7 @@ const t = {
   },
   tj: {
     app: "AMR ID",
+    st_founder: "Асосгузори AMR Ecosystem",
     rep_trips1: "сафар",
     rep_trips2: "сафар",
     rep_show: "Нишонҳои барномаҳо дар корт",
@@ -1019,6 +1023,7 @@ const t = {
   },
   en: {
     app: "AMR ID",
+    st_founder: "Founder of AMR Ecosystem",
     rep_trips1: "trip",
     rep_trips2: "trips",
     rep_show: "App badges on the card",

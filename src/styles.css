@@ -1011,3 +1011,4 @@ a.btn{text-decoration:none}
 .idstat .st-safar{background:rgba(0,150,136,.13)}
 .idstat .st-rooms{background:rgba(196,98,45,.13)}
 .idstat .st-market{background:rgba(124,77,255,.13)}
+.idstat .st-founder{background:linear-gradient(135deg,rgba(201,164,76,.28),rgba(242,138,50,.18));color:var(--text);box-shadow:inset 0 0 0 1px rgba(201,164,76,.55)}

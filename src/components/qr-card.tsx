@@ -35,7 +35,7 @@ function NickText({ nick }: { nick: string }) {
   return m ? <>{m[1]}<span className="nick-dom">{m[2]}</span></> : <>{nick}</>;
 }
 
-type RepData = { since: string | null; rep: { driver?: { trips: number; pax: number }; owner?: Record<string, number>; seller?: { shop: string; items: number; rating: number | null; reviews: number } } };
+type RepData = { since: string | null; founder?: boolean; rep: { driver?: { trips: number; pax: number }; owner?: Record<string, number>; seller?: { shop: string; items: number; rating: number | null; reviews: number } } };
 
 /** 07.12.2026 визитка как статус: «Проверен», «В AMR с …» и значки из приложений AMR - всё из настоящих данных. */
 function StatusRow({ nick, verified, t }: { nick: string; verified?: boolean; t: (k: MsgKey) => string }) {
@@ -55,6 +55,7 @@ function StatusRow({ nick, verified, t }: { nick: string; verified?: boolean; t:
   const owner = r.owner ? Object.values(r.owner).reduce((a, b) => a + b, 0) : 0;
   return (
     <div className="idstat">
+      {d?.founder ? <span className="st st-founder">✦ {t("st_founder")}</span> : null}
       {verified ? <span className="st st-ok">✓ {t("st_verified")}</span> : null}
       {since ? <span className="st">{t("st_since")} {since}</span> : null}
       {r.driver ? <span className="st st-app st-safar">🚗 {t("rep_driver")}{r.driver.trips ? ` · ${r.driver.trips} ${tripsWord(r.driver.trips, t)}` : ""}</span> : null}
