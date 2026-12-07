@@ -57,7 +57,7 @@ function StatusRow({ nick, verified, t }: { nick: string; verified?: boolean; t:
     <div className="idstat">
       {verified ? <span className="st st-ok">✓ {t("st_verified")}</span> : null}
       {since ? <span className="st">{t("st_since")} {since}</span> : null}
-      {r.driver ? <span className="st st-app st-safar">🚗 {t("rep_driver")}{r.driver.trips ? ` · ${r.driver.trips} ${t("rep_trips")}` : ""}</span> : null}
+      {r.driver ? <span className="st st-app st-safar">🚗 {t("rep_driver")}{r.driver.trips ? ` · ${r.driver.trips} ${tripsWord(r.driver.trips, t)}` : ""}</span> : null}
       {owner ? <span className="st st-app st-rooms">🏠 {t("rep_owner")}{owner > 1 ? ` · ${owner}` : ""}</span> : null}
       {r.seller ? (
         <a className="st st-app st-market" href={`https://market.amrsys.net/s/${encodeURIComponent(r.seller.shop)}`} target="_blank" rel="noopener noreferrer">
@@ -66,6 +66,14 @@ function StatusRow({ nick, verified, t }: { nick: string; verified?: boolean; t:
       ) : null}
     </div>
   );
+}
+
+/** «1 поездка, 2 поездки, 5 поездок» - для русского и таджикского по правилам, для остальных - одно слово. */
+function tripsWord(n: number, t: (k: MsgKey) => string): string {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return t("rep_trips1");
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return t("rep_trips2");
+  return t("rep_trips");
 }
 
 /** Галочка подтверждённого аккаунта (Telegram подтверждён кодом через бота AMR ID). */

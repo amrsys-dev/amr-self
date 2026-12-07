@@ -9,6 +9,10 @@ export function isRtl(lang: Lang): boolean {
 const t = {
   ru: {
     app: "AMR ID",
+    rep_trips1: "поездка",
+    rep_trips2: "поездки",
+    rep_show: "Значки приложений на визитке",
+    rep_show_hint: "Показывать «Водитель Safar», «Хозяин в Rooms», «Продавец Market» - только числа из ваших приложений AMR.",
     st_verified: "Проверен",
     st_since: "В AMR с",
     rep_driver: "Водитель Safar",
@@ -271,6 +275,10 @@ const t = {
   },
   ar: {
     app: "AMR ID",
+    rep_trips1: "رحلة",
+    rep_trips2: "رحلات",
+    rep_show: "شارات التطبيقات على البطاقة",
+    rep_show_hint: "عرض «سائق Safar» و«مالك في Rooms» و«بائع في Market» - أرقام فقط من تطبيقات AMR.",
     st_verified: "موثّق",
     st_since: "في AMR منذ",
     rep_driver: "سائق Safar",
@@ -515,6 +523,10 @@ const t = {
   },
   uz: {
     app: "AMR ID",
+    rep_trips1: "safar",
+    rep_trips2: "safar",
+    rep_show: "Kartada ilova belgilari",
+    rep_show_hint: "«Safar haydovchisi», «Rooms egasi», «Market sotuvchisi» koʻrsatilsin - faqat AMR ilovalaringizdagi raqamlar.",
     st_verified: "Tasdiqlangan",
     st_since: "AMRda",
     rep_driver: "Safar haydovchisi",
@@ -759,6 +771,10 @@ const t = {
   },
   tj: {
     app: "AMR ID",
+    rep_trips1: "сафар",
+    rep_trips2: "сафар",
+    rep_show: "Нишонҳои барномаҳо дар корт",
+    rep_show_hint: "Нишон додани «Ронандаи Safar», «Соҳиби Rooms», «Фурӯшандаи Market» - танҳо рақамҳо аз барномаҳои AMR.",
     st_verified: "Тасдиқшуда",
     st_since: "Дар AMR аз",
     rep_driver: "Ронандаи Safar",
@@ -1003,6 +1019,10 @@ const t = {
   },
   en: {
     app: "AMR ID",
+    rep_trips1: "trip",
+    rep_trips2: "trips",
+    rep_show: "App badges on the card",
+    rep_show_hint: "Show «Safar driver», «Rooms host», «Market seller» - only numbers from your AMR apps.",
     st_verified: "Verified",
     st_since: "In AMR since",
     rep_driver: "Safar driver",

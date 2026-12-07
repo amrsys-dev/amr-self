@@ -372,6 +372,7 @@ function sessionPayload(user: UserRecord) {
     theme: parseCardTheme(user.theme),
     coverY: clampCoverY(user.coverY),
     imagePhone: user.imagePhone !== false,
+    showRep: user.showRep !== false,
     // null - ещё не спрашивали (приложение один раз спросит «Разрешить находить вас?»)
     findable: user.findable ?? null,
     appearance: user.appearance,
@@ -788,6 +789,7 @@ const patchSchema = z.object({
   theme: z.enum(CARD_THEMES).optional(),
   coverY: z.number().min(0).max(100).optional(),
   imagePhone: z.boolean().optional(),
+  showRep: z.boolean().optional(),
   findable: z.boolean().optional(),
   appearance: z.enum(["dark", "light"]).optional(),
   displayName: z.string().max(80).regex(NO_CONTROL).optional(),
@@ -814,6 +816,10 @@ export async function handleMePatch(request: Request): Promise<Response> {
   if (body.data.appearance) user.appearance = body.data.appearance;
   if (body.data.coverY !== undefined) user.coverY = clampCoverY(body.data.coverY);
   if (body.data.imagePhone !== undefined) user.imagePhone = body.data.imagePhone;
+  if (body.data.showRep !== undefined) {
+    user.showRep = body.data.showRep;
+    await getStores().kv.delete(`rep:${user.nick.toLowerCase().replace(/^@/, "").replace(/\.amr$/, "")}`).catch(() => undefined);
+  }
   if (body.data.findable !== undefined) {
     user.findable = body.data.findable;
     if (user.findable) await getStores().kv.put(findKey(user.dataId ?? user.nick), user.nick);

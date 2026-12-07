@@ -39,6 +39,8 @@ export type UserRecord = {
   coverY?: number;
   /** false = phone numbers are not drawn on the card pictures (shared image, link preview). */
   imagePhone?: boolean;
+  /** 07.12.2026: false = не показывать на визитке значки из приложений AMR (Safar, Rooms, Market). */
+  showRep?: boolean;
   /** Plans in AMR apps, set by an AMR admin until payments exist: { cut: { plan: "pro", until } }. */
   plans?: Record<string, { plan: string; until?: number; trial?: boolean }>;
   /** When each app's one-time trial was given (ms). */
