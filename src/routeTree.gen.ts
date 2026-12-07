@@ -31,6 +31,7 @@ import { Route as ApiAuthRecoveryRouteImport } from './routes/api/auth/recovery'
 import { Route as ApiAuthSignupRouteImport } from './routes/api/auth/signup'
 import { Route as ApiAuthTelegramLinkRouteImport } from './routes/api/auth/telegram-link'
 import { Route as ApiCardPhotoNickRouteImport } from './routes/api/card-photo.$nick'
+import { Route as ApiRepNickRouteImport } from './routes/api/rep.$nick'
 import { Route as ApiCardNickRouteImport } from './routes/api/card.$nick'
 import { Route as ApiConnectTokenRouteImport } from './routes/api/connect/token'
 import { Route as ApiMeIndexRouteImport } from './routes/api/me/index'
@@ -155,6 +156,11 @@ const ApiAuthTelegramLinkRoute = ApiAuthTelegramLinkRouteImport.update({
   path: '/api/auth/telegram-link',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiRepNickRoute = ApiRepNickRouteImport.update({
+  id: '/api/rep/$nick',
+  path: '/api/rep/$nick',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiCardPhotoNickRoute = ApiCardPhotoNickRouteImport.update({
   id: '/api/card-photo/$nick',
   path: '/api/card-photo/$nick',
@@ -274,6 +280,7 @@ export interface FileRoutesByFullPath {
   '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/auth/telegram-link': typeof ApiAuthTelegramLinkRoute
   '/api/card-photo/$nick': typeof ApiCardPhotoNickRoute
+  '/api/rep/$nick': typeof ApiRepNickRoute
   '/api/card/$nick': typeof ApiCardNickRoute
   '/api/connect/token': typeof ApiConnectTokenRoute
   '/api/me/data': typeof ApiMeDataRoute
@@ -316,6 +323,7 @@ export interface FileRoutesByTo {
   '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/auth/telegram-link': typeof ApiAuthTelegramLinkRoute
   '/api/card-photo/$nick': typeof ApiCardPhotoNickRoute
+  '/api/rep/$nick': typeof ApiRepNickRoute
   '/api/card/$nick': typeof ApiCardNickRoute
   '/api/connect/token': typeof ApiConnectTokenRoute
   '/api/me/data': typeof ApiMeDataRoute
@@ -359,6 +367,7 @@ export interface FileRoutesById {
   '/api/auth/signup': typeof ApiAuthSignupRoute
   '/api/auth/telegram-link': typeof ApiAuthTelegramLinkRoute
   '/api/card-photo/$nick': typeof ApiCardPhotoNickRoute
+  '/api/rep/$nick': typeof ApiRepNickRoute
   '/api/card/$nick': typeof ApiCardNickRoute
   '/api/connect/token': typeof ApiConnectTokenRoute
   '/api/me/data': typeof ApiMeDataRoute
@@ -403,6 +412,7 @@ export interface FileRouteTypes {
     | '/api/auth/signup'
     | '/api/auth/telegram-link'
     | '/api/card-photo/$nick'
+    | '/api/rep/$nick'
     | '/api/card/$nick'
     | '/api/connect/token'
     | '/api/me/data'
@@ -445,6 +455,7 @@ export interface FileRouteTypes {
     | '/api/auth/signup'
     | '/api/auth/telegram-link'
     | '/api/card-photo/$nick'
+    | '/api/rep/$nick'
     | '/api/card/$nick'
     | '/api/connect/token'
     | '/api/me/data'
@@ -487,6 +498,7 @@ export interface FileRouteTypes {
     | '/api/auth/signup'
     | '/api/auth/telegram-link'
     | '/api/card-photo/$nick'
+    | '/api/rep/$nick'
     | '/api/card/$nick'
     | '/api/connect/token'
     | '/api/me/data'
@@ -530,6 +542,7 @@ export interface RootRouteChildren {
   ApiAuthSignupRoute: typeof ApiAuthSignupRoute
   ApiAuthTelegramLinkRoute: typeof ApiAuthTelegramLinkRoute
   ApiCardPhotoNickRoute: typeof ApiCardPhotoNickRoute
+  ApiRepNickRoute: typeof ApiRepNickRoute
   ApiCardNickRoute: typeof ApiCardNickRoute
   ApiConnectTokenRoute: typeof ApiConnectTokenRoute
   ApiMeDataRoute: typeof ApiMeDataRoute
@@ -699,6 +712,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiAuthTelegramLinkRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/rep/$nick': {
+      id: '/api/rep/$nick'
+      path: '/api/rep/$nick'
+      fullPath: '/api/rep/$nick'
+      preLoaderRoute: typeof ApiRepNickRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/card-photo/$nick': {
       id: '/api/card-photo/$nick'
       path: '/api/card-photo/$nick'
@@ -858,6 +878,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiAuthSignupRoute: ApiAuthSignupRoute,
   ApiAuthTelegramLinkRoute: ApiAuthTelegramLinkRoute,
   ApiCardPhotoNickRoute: ApiCardPhotoNickRoute,
+  ApiRepNickRoute: ApiRepNickRoute,
   ApiCardNickRoute: ApiCardNickRoute,
   ApiConnectTokenRoute: ApiConnectTokenRoute,
   ApiMeDataRoute: ApiMeDataRoute,
