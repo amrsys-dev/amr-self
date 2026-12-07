@@ -50,14 +50,12 @@ function StatusRow({ nick, verified, t }: { nick: string; verified?: boolean; t:
       alive = false;
     };
   }, [nick]);
-  const since = d?.since && /^\d{4}-\d{2}$/.test(d.since) ? `${d.since.slice(5)}.${d.since.slice(0, 4)}` : null;
   const r = d?.rep ?? {};
   const owner = r.owner ? Object.values(r.owner).reduce((a, b) => a + b, 0) : 0;
   return (
     <div className="idstat">
       {d?.founder ? <span className="st st-founder">✦ {t("st_founder")}</span> : null}
       {verified ? <span className="st st-ok">✓ {t("st_verified")}</span> : null}
-      {since ? <span className="st">{t("st_since")} {since}</span> : null}
       {r.driver ? <span className="st st-app st-safar">🚗 {t("rep_driver")}{r.driver.trips ? ` · ${r.driver.trips} ${tripsWord(r.driver.trips, t)}` : ""}</span> : null}
       {owner ? <span className="st st-app st-rooms">🏠 {t("rep_owner")}{owner > 1 ? ` · ${owner}` : ""}</span> : null}
       {r.seller ? (
