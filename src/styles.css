@@ -1001,3 +1001,13 @@ a.btn{text-decoration:none}
 .adm-plans{gap:8px;padding:10px}
 .adm-plans .in{min-height:40px;padding:6px 8px;font-size:14px}
 .adm-row{gap:6px}
+
+/* 07.12.2026 визитка как статус: ник-адрес и строка значков */
+.nick-dom{color:var(--muted);font-weight:500}
+.idstat{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px;padding:0 12px}
+.idcover-title .idstat{justify-content:flex-start;padding:0}
+.idstat .st{display:inline-flex;align-items:center;gap:4px;min-height:28px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:600;line-height:1;background:var(--secondary,rgba(127,127,127,.12));color:var(--text);text-decoration:none;white-space:nowrap}
+.idstat .st-ok{background:rgba(42,171,238,.14);color:#1A8FD0}
+.idstat .st-safar{background:rgba(0,150,136,.13)}
+.idstat .st-rooms{background:rgba(196,98,45,.13)}
+.idstat .st-market{background:rgba(124,77,255,.13)}

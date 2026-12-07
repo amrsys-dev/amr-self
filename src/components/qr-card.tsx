@@ -29,6 +29,53 @@ export function contactDetail(c: PublicContact, t: (k: MsgKey) => string): strin
   return c.display || (c.action === "write" ? t("write") : t("open"));
 }
 
+/** 07.12.2026: ник как адрес - имя крупно, «.amr» серым (как «@gmail.com» у почты). */
+function NickText({ nick }: { nick: string }) {
+  const m = /^(.*?)(\.amr)$/i.exec(nick.replace(/^@/, ""));
+  return m ? <>{m[1]}<span className="nick-dom">{m[2]}</span></> : <>{nick}</>;
+}
+
+type RepData = { since: string | null; rep: { driver?: { trips: number; pax: number }; owner?: Record<string, number>; seller?: { shop: string; items: number; rating: number | null; reviews: number } } };
+
+/** 07.12.2026 визитка как статус: «Проверен», «В AMR с …» и значки из приложений AMR - всё из настоящих данных. */
+function StatusRow({ nick, verified, t }: { nick: string; verified?: boolean; t: (k: MsgKey) => string }) {
+  const [d, setD] = useState<RepData | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch(`/api/rep/${encodeURIComponent(nick.replace(/^@/, ""))}`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => alive && setD(j))
+      .catch(() => undefined);
+    return () => {
+      alive = false;
+    };
+  }, [nick]);
+  const since = d?.since && /^\d{4}-\d{2}$/.test(d.since) ? `${d.since.slice(5)}.${d.since.slice(0, 4)}` : null;
+  const r = d?.rep ?? {};
+  const owner = r.owner ? Object.values(r.owner).reduce((a, b) => a + b, 0) : 0;
+  return (
+    <div className="idstat">
+      {verified ? <span className="st st-ok">✓ {t("st_verified")}</span> : null}
+      {since ? <span className="st">{t("st_since")} {since}</span> : null}
+      {r.driver ? <span className="st st-app st-safar">🚗 {t("rep_driver")}{r.driver.trips ? ` · ${r.driver.trips} ${tripsWord(r.driver.trips, t)}` : ""}</span> : null}
+      {owner ? <span className="st st-app st-rooms">🏠 {t("rep_owner")}{owner > 1 ? ` · ${owner}` : ""}</span> : null}
+      {r.seller ? (
+        <a className="st st-app st-market" href={`https://market.amrsys.net/s/${encodeURIComponent(r.seller.shop)}`} target="_blank" rel="noopener noreferrer">
+          🛍 {t("rep_seller")}{r.seller.rating ? ` · ★${r.seller.rating}` : ""}
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
+/** «1 поездка, 2 поездки, 5 поездок» - для русского и таджикского по правилам, для остальных - одно слово. */
+function tripsWord(n: number, t: (k: MsgKey) => string): string {
+  const m10 = n % 10, m100 = n % 100;
+  if (m10 === 1 && m100 !== 11) return t("rep_trips1");
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return t("rep_trips2");
+  return t("rep_trips");
+}
+
 /** Галочка подтверждённого аккаунта (Telegram подтверждён кодом через бота AMR ID). */
 function VerifiedMark() {
   return (
@@ -176,8 +223,8 @@ export function CardHero({
           ) : null}
         </div>
         {name ? <h1 className="idcard-name" dir="auto">{name}{verified ? <VerifiedMark /> : null}</h1> : null}
-        {name ? <div className="idcard-nick-sm">{nick}</div> : <h1 className="idcard-nick">{nick}{verified ? <VerifiedMark /> : null}</h1>}
-        <div className="idcard-sub">AMR ID</div>
+        {name ? <div className="idcard-nick-sm" dir="ltr"><NickText nick={nick} /></div> : <h1 className="idcard-nick" dir="ltr"><NickText nick={nick} />{verified ? <VerifiedMark /> : null}</h1>}
+        <StatusRow nick={nick} verified={verified} t={t} />
         {busy ? <div className="idmsg">{t("photo_busy")}</div> : msg ? <div className="idmsg err" role="alert">{msg}</div> : null}
       </div>
       {edit ? (

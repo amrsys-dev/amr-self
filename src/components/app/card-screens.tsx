@@ -51,6 +51,24 @@ export function CardScreens({ app }: { app: App }) {
             </div>
             <p className="hint">{t("img_phone_hint")}</p>
           </div>
+          <div className="group">
+            <div className="card pad0 set-list">
+              <div className="set-row">
+                <span className="set-label">{t("rep_show")}</span>
+                <button
+                  className={`toggle ${session.showRep !== false ? "on" : ""}`}
+                  type="button"
+                  role="switch"
+                  aria-checked={session.showRep !== false}
+                  aria-label={t("rep_show")}
+                  onClick={() => void saveProfile({ showRep: session.showRep === false })}
+                >
+                  <i />
+                </button>
+              </div>
+            </div>
+            <p className="hint">{t("rep_show_hint")}</p>
+          </div>
         </div>
       </>
     )}
