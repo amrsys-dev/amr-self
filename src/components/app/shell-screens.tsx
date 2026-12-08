@@ -69,11 +69,15 @@ function ContactEditSheet({ contact, lang, name, onClose, onSave, onDelete }: { 
           <p className="hint">{verifiedNote}</p>
         ) : (
           <>
+            {contact.kind === "phone" || contact.kind === "whatsapp" ? (
+              <PhoneInput value={v} onChange={setV} lang={lang} label={name} />
+            ) : (
             <div className="field">
               <div className="box">
                 <input value={v} dir="auto" autoCapitalize="off" autoCorrect="off" spellCheck={false} aria-label={name} onChange={(e) => setV(e.target.value)} />
               </div>
             </div>
+            )}
             <button type="button" className="btn p" disabled={!v.trim() || v.trim() === contact.value} onClick={() => onSave(v.trim())}>{save}</button>
           </>
         )}
@@ -123,6 +127,7 @@ import type { Lang } from "@/lib/i18n.ts";
 import { SelfWorkspace } from "../self-workspace.tsx";
 import { accountIdOf } from "./types.ts";
 import { ServiceIcon, serviceName } from "../contact-icons.tsx";
+import { PhoneInput } from "./phone-input.tsx";
 import type { Contact } from "@/lib/card/visibility.ts";
 import { CardHero } from "../qr-card.tsx";
 import { CurrencySign, useCurrency } from "../self/currency.tsx";

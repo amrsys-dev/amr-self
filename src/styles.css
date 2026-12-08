@@ -1012,3 +1012,20 @@ a.btn{text-decoration:none}
 .idstat .st-rooms{background:rgba(196,98,45,.13)}
 .idstat .st-market{background:rgba(124,77,255,.13)}
 .idstat .st-founder{background:linear-gradient(135deg,rgba(201,164,76,.28),rgba(242,138,50,.18));color:var(--text);box-shadow:inset 0 0 0 1px rgba(201,164,76,.55)}
+
+/* Номер телефона: код страны выбирается в меню (08.12.2026) */
+.phone-field{position:relative}
+.phone-field .box{padding:4px 12px 4px 4px;gap:6px}
+.phone-field .box input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--t);font:inherit}
+.phone-cc{display:flex;align-items:center;gap:5px;height:40px;padding:0 8px;border:0;border-radius:9px;background:color-mix(in srgb,var(--t) 7%,transparent);color:var(--t);font:inherit;font-size:16px;flex:none;cursor:pointer}
+.phone-cc-caret{font-size:11px;opacity:.6}
+.phone-cc-dim{position:fixed;inset:0;z-index:60}
+.phone-cc-menu{position:absolute;top:calc(100% + 4px);inset-inline:0;z-index:61;max-height:min(52vh,340px);overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 10px 28px rgba(0,0,0,.22)}
+.phone-cc-menu>button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 10px;border:0;border-radius:8px;background:none;color:var(--t);font:inherit;font-size:15px;text-align:start;cursor:pointer}
+.phone-cc-menu>button.is-on{background:color-mix(in srgb,var(--cyan) 14%,transparent)}
+.phone-cc-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.phone-cc-menu bdi{opacity:.75}
+.phone-cc-own{display:flex;align-items:center;gap:6px;padding:4px 6px 8px;margin-bottom:4px;border-bottom:1px solid var(--line)}
+.phone-cc-own input{flex:1;min-width:0;height:38px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--field,transparent);color:var(--t);font:inherit;font-size:15px}
+.phone-cc-own button{width:44px;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--t);font-size:16px}
+.phone-cc-own button:disabled{opacity:.4}
