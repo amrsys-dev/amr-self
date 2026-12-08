@@ -16,6 +16,13 @@ export const CONNECT_APPS: Record<string, ConnectApp> = {
     extraReturnUrls: ["https://bazar.amrsys.net/api/auth/amrid"],
     secretEnv: "AMR_ID_BAZAR_SECRET",
   },
+  // 08.12.2026: AMR Service - мастера (авто, дом, промышленность)
+  service: {
+    id: "service",
+    title: "AMR Service",
+    returnUrl: "https://service.amrsys.net/api/auth/amrid",
+    secretEnv: "AMR_ID_SERVICE_SECRET",
+  },
   self: {
     id: "self",
     title: "SELF",

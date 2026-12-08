@@ -28,6 +28,7 @@ export const ADMIN_APP_LIST = [
   ["hostel", "AMR Rooms", "hostel"],
   ["cut", "AMR Cut", "cut"],
   ["bazar", "AMR Market", "bazar"],
+  ["service", "AMR Service", "service"],
   ["self", "SELF", "self"],
 ] as const;
 type AdminAppId = (typeof ADMIN_APP_LIST)[number][0];
@@ -186,6 +187,7 @@ function AppPage({ id, st }: { id: AdminAppId; st: Stats }) {
       </>
     );
   if (id === "bazar") return <OwnerSub app="bazar" />;
+  if (id === "service") return <OwnerSub app="service" />;
   return <p className="hint">SELF бесплатный: подписок нет.</p>;
 }
 
@@ -286,27 +288,28 @@ function DriverSub() {
 
 /** 05.12.2026 (Мурад): подписка хозяина AMR Rooms - здесь, в общей админке, как у водителей Safar. Ник AMR ID и срок. */
 /** 05.12.2026: подписка по нику AMR ID и сроку - хозяину жилья (Rooms) или продавцу (Market). */
-function OwnerSub({ app = "hostel" }: { app?: "hostel" | "bazar" }) {
-  const market = app === "bazar";
+function OwnerSub({ app = "hostel" }: { app?: "hostel" | "bazar" | "service" }) {
+  const market = app === "bazar" || app === "service";
+  const svc = app === "service";
   const [who, setWho] = useState("");
   const [days, setDays] = useState("30");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   async function save() {
-    if (!who.trim()) return setMsg(market ? "Введите ник продавца" : "Введите ник AMR ID хозяина");
+    if (!who.trim()) return setMsg(svc ? "Введите ник мастера" : market ? "Введите ник продавца" : "Введите ник AMR ID хозяина");
     setBusy(true);
     const r = await api<{ ok?: boolean; hostels?: { name: string; until: string | null }[]; error?: string }>("/api/admin/owner-sub", {
       method: "POST",
       body: JSON.stringify({ app, who: who.trim(), days: Number(days) }),
     });
     setBusy(false);
-    if (!r.ok) return setMsg(r.status === 404 ? (market ? "У этого ника нет витрины в AMR Market: пусть сначала откроет витрину" : "У этого ника нет жилья в AMR Rooms: пусть сначала добавит жильё или подтвердит своё объявление") : "Не сохранилось");
+    if (!r.ok) return setMsg(r.status === 404 ? (svc ? "У этого ника нет профиля в AMR Service: пусть сначала откроет профиль мастера" : market ? "У этого ника нет витрины в AMR Market: пусть сначала откроет витрину" : "У этого ника нет жилья в AMR Rooms: пусть сначала добавит жильё или подтвердит своё объявление") : "Не сохранилось");
     const list = (r.data.hostels ?? []).map((h) => `${h.name}${h.until ? ` до ${new Date(h.until).toLocaleDateString("ru-RU", { timeZone: "Asia/Riyadh" })}` : " - выключено"}`);
     setMsg(`Готово: ${list.join(" · ")}`);
   }
   return (
     <div className="group">
-      <div className="lab">{market ? "Выдать Pro продавцу" : "Выдать подписку хозяину жилья"}</div>
+      <div className="lab">{svc ? "Выдать подписку мастеру (50 SAR/мес)" : market ? "Выдать Pro продавцу" : "Выдать подписку хозяину жилья"}</div>
       <div className="card adm-plans">
         <input className="in" placeholder="ник AMR ID, например ali.amr" value={who} onChange={(e) => setWho(e.target.value)} autoCapitalize="none" spellCheck={false} />
         <select className="in" value={days} onChange={(e) => setDays(e.target.value)} aria-label="Срок">
