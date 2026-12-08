@@ -13,6 +13,7 @@ export const ADMIN_APPS = {
   safar: { base: "https://safar.amrsys.net", secretEnv: "AMR_ID_SAFAR_SECRET" },
   hostel: { base: "https://rooms.amrsys.net", secretEnv: "AMR_ID_HOSTEL_SECRET" },
   bazar: { base: "https://market.amrsys.net", secretEnv: "AMR_ID_BAZAR_SECRET" },
+  service: { base: "https://service.amrsys.net", secretEnv: "AMR_ID_SERVICE_SECRET" },
 } as const;
 export type AdminApp = keyof typeof ADMIN_APPS;
 
