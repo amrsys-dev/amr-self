@@ -3,6 +3,7 @@ import { ServiceIcon, serviceName } from "../contact-icons.tsx";
 import type { App } from "./use-id-app.ts";
 import type { ContactKind } from "@/lib/card/visibility.ts";
 import { useState } from "react";
+import { PhoneInput } from "./phone-input.tsx";
 
 /** Most used first, in one row; the rest open under «Ещё». */
 const MAIN_KINDS: ContactKind[] = ["phone", "whatsapp", "telegram", "imo", "instagram", "tiktok", "snapchat", "website"];
@@ -10,7 +11,6 @@ const MORE_KINDS: ContactKind[] = ["email", "youtube", "x", "facebook", "linkedi
 
 function placeholderFor(k: ContactKind): string {
   if (k === "telegram" || k === "instagram" || k === "tiktok" || k === "x" || k === "snapchat") return "@username";
-  if (k === "whatsapp" || k === "phone") return "+966…";
   if (k === "boosty") return "boosty.to/name";
   if (k === "website") return "example.com";
   if (k === "email") return "name@mail.com";
@@ -20,7 +20,7 @@ function placeholderFor(k: ContactKind): string {
 
 /** Bottom sheet for adding a contact. */
 export function ContactSheet({ app }: { app: App }) {
-  const { t, session, testOtp, sheet, setSheet, newKind, setNewKind, newValue, setNewValue, addContact } = app;
+  const { t, lang, session, testOtp, sheet, setSheet, newKind, setNewKind, newValue, setNewValue, addContact } = app;
   const kindName = (k: typeof newKind) => serviceName(k, t);
   const [more, setMore] = useState(false);
   const pick = (k: ContactKind) => {
@@ -53,11 +53,15 @@ export function ContactSheet({ app }: { app: App }) {
           {sheet === "value" && (
             <>
               <h2><ServiceIcon kind={newKind} size={36} /> {kindName(newKind)}</h2>
+              {newKind === "phone" || newKind === "whatsapp" ? (
+                <PhoneInput key={newKind} value={newValue} onChange={setNewValue} lang={lang} autoFocus label={t("contact_value")} />
+              ) : (
               <div className="field">
                 <div className="box">
                   <input value={newValue} onChange={(e) => setNewValue(e.target.value)} autoCapitalize="off" autoFocus aria-label={t("contact_value")} placeholder={placeholderFor(newKind)} />
                 </div>
               </div>
+              )}
               <p className="hint" style={{ marginTop: 10 }}>{t(`tip_${newKind}` as any)}</p>
               <TestBanner code={testOtp} t={t} />
               <div className="btns">
