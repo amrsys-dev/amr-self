@@ -16,6 +16,8 @@ export type CardPayload = {
   /** Link preview picture for chats (1200×630), when the owner's app has made one. */
   share?: string | null;
   url: string;
+  /** 19.12.2026: у владельца Pro/Бизнес - без надписи «Сделать свою визитку». */
+  pro?: boolean;
 };
 
 export const getPublicCard = createServerFn({ method: "POST" })

@@ -67,6 +67,8 @@ function PublicCardPage() {
       <div className="page">
         <CardHero nick={data.nick} name={data.displayName} verified={data.verified} url={data.url} theme={theme} contacts={data.contacts} lang={lang} guest photo={data.photo} avatar={data.avatar} coverY={data.coverY} />
         <SaveToId nick={data.nick} lang={lang} />
+        {/* 19.12.2026: на бесплатной визитке - «Сделать свою визитку» (так визитки приводят новых людей); с Pro - без надписи */}
+        {!data.pro && <a className="card-make" href="/">✦ {translate(lang, "id_make")} · AMR ID</a>}
       </div>
     </div>
   );

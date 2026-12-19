@@ -9,6 +9,8 @@ export const PLAN_APPS = {
   cut: ["free", "pro", "business"],
   safar: ["free", "pro"],
   "3d": ["free", "pro"],
+  // 19.12.2026: визитка AMR ID - Free / Pro / Бизнес (см. lib/card/tiers.ts)
+  id: ["free", "pro", "business"],
 } as const satisfies Record<string, readonly string[]>;
 export type PlanApp = keyof typeof PLAN_APPS;
 export type PlanRecord = { plan: string; until?: number; trial?: boolean };
