@@ -44,6 +44,7 @@ export function SubsScreen({ app }: { app: App }) {
       <div className="page">
       <p className="hint subs-hint">{t("subs_hint")}</p>
       {bad && <p className="err">{t("subs_err")}</p>}
+      <IdPlans subs={subs} t={t} nick={session?.nick ?? ""} />
       <div className="card pad0 set-list subs-list">
         {APPS.map((a) => {
           if (a.id === "hostel") return <HostelRow key={a.id} a={a} hostels={hostels} t={t} />;
@@ -122,6 +123,43 @@ function SafarRow({ a, d, t, renew }: { a: (typeof APPS)[number]; d: SafarDriver
         <a className="btn sm" href={a.url} target="_blank" rel="noopener noreferrer">{t("subs_open")}</a>
         {d?.driver ? <a className="btn sm p" href={renew} target="_blank" rel="noopener noreferrer">{t(on ? "subs_renew" : "subs_buy")}</a> : null}
       </span>
+    </div>
+  );
+}
+
+/**
+ * 19.12.2026: тариф визитки AMR ID. Оплата пока лично: кнопка открывает Telegram администратора с готовым текстом
+ * (тариф + ник), подписку администратор выдаёт в пульте («Тарифы» → AMR ID).
+ */
+function IdPlans({ subs, t, nick }: { subs: Sub[] | null; t: App["t"]; nick: string }) {
+  const s = subs?.find((x) => x.app === "id");
+  const paid = !!s && s.plan !== "free";
+  const pay = (name: string) => `https://t.me/amr_ecosystems?text=${encodeURIComponent(`${t("id_pay_msg")} ${name}. ${nick}`)}`;
+  const tiles: { id: "pro" | "business"; title: string; desc: string }[] = [
+    { id: "pro", title: t("id_pro_t"), desc: t("id_pro_d") },
+    { id: "business", title: t("id_biz_t"), desc: t("id_biz_d") },
+  ];
+  return (
+    <div className="card id-plans">
+      <div className="id-plans-hd">
+        <img src="/apps/id.webp" alt="" width={40} height={40} className="subs-ic" loading="lazy" />
+        <span className="set-label">
+          <b>{t("id_name")}</b>
+          <small className={paid ? "subs-on" : ""}>
+            {!s ? "…" : paid ? `${PLAN_NAME[s.plan] ?? s.plan}${s.until ? ` · ${t("subs_until")} ${fmt(s.until)}` : ""}` : t("id_free")}
+          </small>
+        </span>
+      </div>
+      {tiles.map((x) => {
+        const on = s?.plan === x.id;
+        return (
+          <div key={x.id} className={`id-tile${on ? " on" : ""}`}>
+            <b>{x.title}</b>
+            <small>{x.desc}</small>
+            <a className={`btn sm${on ? "" : " p"}`} href={pay(x.id === "pro" ? "Pro" : "Business")} target="_blank" rel="noopener noreferrer">{t(on ? "subs_renew" : "id_get")}</a>
+          </div>
+        );
+      })}
     </div>
   );
 }

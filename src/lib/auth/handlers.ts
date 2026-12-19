@@ -1,4 +1,6 @@
 import { createHmac, randomBytes } from "node:crypto";
+import { cardForPlan, idPaid, isShortHandle } from "../card/tiers.ts";
+import { adminNicks, planOf } from "../plans.ts";
 import { z } from "zod";
 import { CARD_THEMES, clampCoverY, defaultContactVisible, isHttpsUrl, parseCardTheme, toPublicContacts, type Contact, type CardTheme } from "../card/visibility.ts";
 import { argon2idMaster, decodeAuthKey, type KdfParams, type WrappedKey } from "../crypto.ts";
@@ -368,6 +370,7 @@ function sessionPayload(user: UserRecord) {
   return {
     nick: user.nick,
     verified: accountVerified(user),
+    idPlan: adminNicks(process.env.AMR_ADMINS).some((n) => n === user.nick.toLowerCase() || `${n}.amr` === user.nick.toLowerCase()) ? { plan: "business" } : planOf(user.plans, "id"),
     dataId: user.dataId ?? user.nick,
     theme: parseCardTheme(user.theme),
     coverY: clampCoverY(user.coverY),
@@ -421,6 +424,8 @@ export async function handleNickCheck(request: Request): Promise<Response> {
   const free = await nickAvailable(n);
   // Dummy argon2id so a missing nick is not cheaper than a taken one.
   await dummyNickProbe(n);
+  // 19.12.2026: свободный короткий ник - доступен с Pro
+  if (free && isShortHandle(n)) return json({ ok: false, nick: n, reason: "short_pro" });
   return json({ ok: free, nick: n, reason: free ? "free" : "taken" });
 }
 
@@ -482,6 +487,8 @@ export async function handleSignup(request: Request): Promise<Response> {
     if (!k) return json({ error: "invalid" }, 400);
     verifyKeys.push(k);
   }
+  // 19.12.2026: короткий ник (3-5 знаков) - только с Pro, при регистрации его не выдаём
+  if (body.data.nick && isShortHandle(body.data.nick)) return json({ error: "nick_short_pro" }, 402);
   const nick = await uniqueNick(body.data.nick);
   if (!nick) return json({ error: "nick_taken" }, 409);
   const now = new Date().toISOString();
@@ -1406,6 +1413,7 @@ export async function handleChangeNick(request: Request): Promise<Response> {
   const body = nickChangeSchema.safeParse(await readJson(request));
   if (!body.success) return json({ error: "invalid" }, 400);
   if (!(await requirePassword(user, body.data.authKey))) return json({ error: "invalid_credentials" }, 401);
+  if (isShortHandle(body.data.nick) && !idPaid(user.plans)) return json({ error: "nick_short_pro" }, 402);
   const next = await uniqueNick(body.data.nick);
   if (!next) return json({ error: "nick_taken" }, 409);
   if (next.toLowerCase() === user.nick.toLowerCase()) return json({ error: "invalid" }, 400);
@@ -1520,8 +1528,13 @@ export async function handlePublicCard(request: Request, nickParam: string): Pro
   const raw = await getStores().kv.get(nickKey(nick));
   if (!raw) return json({ error: "not_found" }, 404, cardCacheHeaders("private, no-store"));
   const user = JSON.parse(raw) as UserRecord;
-  const theme = parseCardTheme(new URL(request.url).searchParams.get("t") ?? user.theme);
-  const contacts = toPublicContacts(user.contacts, listedByOwnerLabel(request));
+  // 19.12.2026: что видно на визитке - по тарифу AMR ID (Free / Pro / Бизнес)
+  // владелец AMR (AMR_ADMINS) - всегда высший тариф
+  const owner = adminNicks(process.env.AMR_ADMINS).includes(user.nick.toLowerCase().replace(/^@/, "")) || adminNicks(process.env.AMR_ADMINS).includes(user.nick.toLowerCase().replace(/^@/, "").replace(/\.amr$/, ""));
+  const paid = owner || idPaid(user.plans);
+  const tier = cardForPlan(toPublicContacts(user.contacts, listedByOwnerLabel(request)), parseCardTheme(new URL(request.url).searchParams.get("t") ?? user.theme), paid);
+  const theme = tier.theme;
+  const contacts = tier.contacts;
   const origin = publicCardOrigin(request);
   return json(
     {
@@ -1536,6 +1549,7 @@ export async function handlePublicCard(request: Request, nickParam: string): Pro
       avatar: avatarUrl(user),
       share: shareUrl(user),
       url: origin ? `${origin}${publicCardPath(user.nick)}` : publicCardPath(user.nick),
+      pro: paid,
     },
     200,
     cardCacheHeaders(PUBLIC_CARD_CACHE),

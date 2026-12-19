@@ -970,7 +970,7 @@ describe("auth-key-only login and recovery", () => {
       await handleSignup(
         req("/api/auth/signup", {
           body: {
-            nick: "Name",
+            nick: "NameAB",
             authKey: encodeAuthKey(pwd.authKey),
             recoveryVerifyKey: encodeAuthKey(rec.verifyKey),
             kdfPassword: pwd.params,
@@ -984,7 +984,11 @@ describe("auth-key-only login and recovery", () => {
       ),
     );
     assert.equal(noAge.status, 200, JSON.stringify(noAge.data));
-    assert.equal(noAge.data.nick, "name.amr");
+    assert.equal(noAge.data.nick, "nameab.amr");
+    // 19.12.2026: короткий ник (3-5 знаков) при регистрации не выдаётся - только с Pro
+    const short = await json(await handleSignup(req("/api/auth/signup", { body: { nick: "Name", authKey: encodeAuthKey(pwd.authKey), recoveryVerifyKey: encodeAuthKey(rec.verifyKey), kdfPassword: pwd.params, kdfRecovery: rec.params, wrapPassword: await wrapDataKey(dataKey, pwd.wrapKey), wrapRecovery: await wrapDataKey(dataKey, rec.wrapKey), channel: "telegram", dest: "@omar.public" } })));
+    assert.equal(short.status, 402);
+    assert.equal(short.data.error, "nick_short_pro");
     assert.ok(noAge.cookie);
     const directLogin = await json(await handleLogin(req("/api/auth/login", { body: { nick: noAge.data.nick, authKey: encodeAuthKey(pwd.authKey) } })));
     assert.equal(directLogin.status, 200, JSON.stringify(directLogin.data));

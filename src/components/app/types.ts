@@ -48,6 +48,8 @@ export type Meta = {
 
 export type SessionState = {
   nick: string;
+  /** 19.12.2026: тариф визитки AMR ID (free / pro / business). */
+  idPlan?: { plan: string; until?: number; trial?: boolean };
   dataId?: string;
   /** Card cover photo URL, if the owner added one. */
   photo?: string | null;

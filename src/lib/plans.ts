@@ -9,6 +9,8 @@ export const PLAN_APPS = {
   cut: ["free", "pro", "business"],
   safar: ["free", "pro"],
   "3d": ["free", "pro"],
+  // 19.12.2026: визитка AMR ID - Free / Pro / Бизнес (см. lib/card/tiers.ts)
+  id: ["free", "pro", "business"],
 } as const satisfies Record<string, readonly string[]>;
 export type PlanApp = keyof typeof PLAN_APPS;
 export type PlanRecord = { plan: string; until?: number; trial?: boolean };
@@ -96,6 +98,7 @@ export const PLAN_ORIGINS: Record<PlanApp, readonly string[]> = {
   cut: ["https://cut.amrsys.net", "https://cutting.amrsys.net"],
   safar: ["https://safar.amrsys.net"],
   "3d": ["https://3d.amrsys.net"],
+  id: [], // визитка AMR ID - тариф читает только сам AMR ID
 };
 
 export function adminNicks(raw: string | undefined): string[] {

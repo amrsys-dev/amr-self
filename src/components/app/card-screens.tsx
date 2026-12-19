@@ -1,12 +1,16 @@
 import { Header } from "./ui.tsx";
 import { CardHero } from "../qr-card.tsx";
 import { CARD_THEMES, cardBackground } from "@/lib/card/visibility.ts";
+import { cardForPlan, FREE_THEMES } from "@/lib/card/tiers.ts";
 import { type MsgKey } from "@/lib/i18n.ts";
 import type { App } from "./use-id-app.ts";
 
 /** Business card and its background picker: own photo or a ready picture by occupation. */
 export function CardScreens({ app }: { app: App }) {
   const { lang, t, screen, setScreen, session, origin, cardUrl, publicContacts, saveProfile, shareCard, shareCardImage, saveVcard, uploadPhoto, removePhoto } = app;
+  // 19.12.2026: что не видно гостям на бесплатном тарифе - сказать владельцу и предложить Pro
+  const paid = !!session?.idPlan && session.idPlan.plan !== "free";
+  const locked = session && !paid ? cardForPlan(publicContacts, session.theme, false).locked : 0;
   return (
     <>
     {session && screen === "card" && (
@@ -33,6 +37,11 @@ export function CardScreens({ app }: { app: App }) {
             onMoveCover={(y) => void saveProfile({ coverY: y })}
             onPickBackground={() => setScreen("card-themes")}
           />
+          {locked > 0 && (
+            <button type="button" className="card-locked btn-link" onClick={() => setScreen("subs")}>
+              🔒 {t("id_locked").replace("{n}", String(locked))} · <b>Pro</b>
+            </button>
+          )}
           <div className="group">
             <div className="card pad0 set-list">
               <div className="set-row">
@@ -92,7 +101,7 @@ export function CardScreens({ app }: { app: App }) {
                   }}
                 >
                   <span className="bg-prev">{pic ? <img src={pic} alt="" loading="lazy" style={th === "own" ? { objectPosition: `center ${session.coverY ?? 50}%` } : undefined} /> : <i aria-hidden="true">＋</i>}</span>
-                  <span className="bg-name">{t(`bg_${th}` as MsgKey)}</span>
+                  <span className="bg-name">{t(`bg_${th}` as MsgKey)}{!paid && !FREE_THEMES.has(th) ? " · 🔒 Pro" : ""}</span>
                 </button>
               );
             })}

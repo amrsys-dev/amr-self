@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { api } from "@/lib/client.ts";
 
 type Apps = Record<string, readonly string[]>;
-const APP_NAME: Record<string, string> = { cut: "AMR Cut", safar: "AMR Safar" };
+const APP_NAME: Record<string, string> = { cut: "AMR Cut", safar: "AMR Safar", "3d": "AMR 3Design", id: "AMR ID · визитка" };
 const PLAN_NAME: Record<string, string> = { free: "Бесплатно", pro: "Pro", business: "Бизнес" };
 
 /** Only for AMR admins (env AMR_ADMINS): set a plan for a nick until payments exist. */

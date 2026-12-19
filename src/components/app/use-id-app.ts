@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useBackLayer } from "@/lib/back-stack.ts";
 
-export type NickState = "" | "checking" | "free" | "taken" | "format" | "reserved" | "offline";
+export type NickState = "" | "checking" | "free" | "taken" | "format" | "reserved" | "short_pro" | "offline";
 import { buildVcard, vcardFileName } from "@/lib/card/vcard.ts";
 import { renderCardImage, renderLinkPreview } from "@/lib/card/share-image.ts";
 import { clearLocalSaved, localSaved } from "@/lib/card/saved-local.ts";
@@ -302,6 +302,7 @@ export function useIdApp() {
     else if (data.error === "invalid_credentials") setErr(screen === "recovery" ? t("invalid_code") : t("wrong_login"));
     else if (data.error === "invalid_code") setErr(t("invalid_code"));
     else if (data.error === "nick_taken") setErr(t("nick_taken_hint"));
+    else if (data.error === "nick_short_pro") setErr(t("id_short_pro"));
     else if (data.error === "password_short") setErr(t("password_short"));
     else if (data.error === "password_weak" || data.error === "same_as_nick") setErr(t("password_weak"));
     else if (data.error === "recovery_replaced") setErr(t("new_recovery_issued"));
@@ -334,7 +335,7 @@ export function useIdApp() {
         if (r.status === 429) return liveNickCheck(value, set, Math.min(3000, r.data.retryAfterMs ?? 1000));
         if (!r.ok) return set("offline");
         const reason = r.data.reason;
-        set(r.data.ok ? "free" : reason === "format" || reason === "reserved" ? reason : "taken");
+        set(r.data.ok ? "free" : reason === "format" || reason === "reserved" || reason === "short_pro" ? reason : "taken");
       } catch {
         if (seq === nickSeq.current) set("offline");
       }
