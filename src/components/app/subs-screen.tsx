@@ -146,7 +146,7 @@ function IdPlans({ subs, t, nick }: { subs: Sub[] | null; t: App["t"]; nick: str
         <span className="set-label">
           <b>{t("id_name")}</b>
           <small className={paid ? "subs-on" : ""}>
-            {!s ? "…" : paid ? `${PLAN_NAME[s.plan] ?? s.plan}${s.until ? ` · ${t("subs_until")} ${fmt(s.until)}` : ""}` : t("id_free")}
+            {!s ? "…" : paid ? `${PLAN_NAME[s.plan] ?? s.plan}${s.trial ? ` · ${t("id_gift")}` : ""}${s.until ? ` · ${t("subs_until")} ${fmt(s.until)}` : ""}` : t("id_free")}
           </small>
         </span>
       </div>

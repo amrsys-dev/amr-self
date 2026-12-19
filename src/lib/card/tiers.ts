@@ -17,6 +17,26 @@ export function idPaid(plans: Record<string, PlanRecord> | undefined, nowMs = Da
   return planOf(plans, "id", nowMs).plan !== "free";
 }
 
+/**
+ * Подарок при запуске тарифов: всем, кто зарегистрировался до 20.12.2026,
+ * Pro на месяц (до 20.01.2027 по Эр-Рияду), чтобы никто сразу не потерял контакты.
+ * Выданный в пульте тариф важнее подарка.
+ */
+export const GIFT_BEFORE = Date.parse("2026-12-20T00:00:00+03:00");
+export const GIFT_UNTIL = Date.parse("2027-01-20T00:00:00+03:00");
+
+export function idPlanFor(user: { plans?: Record<string, PlanRecord>; createdAt?: string }, nowMs = Date.now()): { plan: string; until?: number; trial?: boolean } {
+  const p = planOf(user.plans, "id", nowMs);
+  if (p.plan !== "free") return p;
+  const born = Date.parse(user.createdAt ?? "");
+  if (Number.isFinite(born) && born < GIFT_BEFORE && nowMs < GIFT_UNTIL) return { plan: "pro", until: GIFT_UNTIL, trial: true };
+  return p;
+}
+
+export function idPaidUser(user: { plans?: Record<string, PlanRecord>; createdAt?: string }, nowMs = Date.now()): boolean {
+  return idPlanFor(user, nowMs).plan !== "free";
+}
+
 /** Короткий ник (без «.amr»): 3-5 знаков. */
 export function isShortHandle(nick: string): boolean {
   const h = nick.replace(/^@/, "").replace(/(?:\.amr|@amr)$/i, "");

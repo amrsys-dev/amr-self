@@ -1,6 +1,6 @@
 import { createHmac, randomBytes } from "node:crypto";
-import { cardForPlan, idPaid, isShortHandle } from "../card/tiers.ts";
-import { adminNicks, planOf } from "../plans.ts";
+import { cardForPlan, idPaidUser, idPlanFor, isShortHandle } from "../card/tiers.ts";
+import { adminNicks } from "../plans.ts";
 import { z } from "zod";
 import { CARD_THEMES, clampCoverY, defaultContactVisible, isHttpsUrl, parseCardTheme, toPublicContacts, type Contact, type CardTheme } from "../card/visibility.ts";
 import { argon2idMaster, decodeAuthKey, type KdfParams, type WrappedKey } from "../crypto.ts";
@@ -370,7 +370,7 @@ function sessionPayload(user: UserRecord) {
   return {
     nick: user.nick,
     verified: accountVerified(user),
-    idPlan: adminNicks(process.env.AMR_ADMINS).some((n) => n === user.nick.toLowerCase() || `${n}.amr` === user.nick.toLowerCase()) ? { plan: "business" } : planOf(user.plans, "id"),
+    idPlan: adminNicks(process.env.AMR_ADMINS).some((n) => n === user.nick.toLowerCase() || `${n}.amr` === user.nick.toLowerCase()) ? { plan: "business" } : idPlanFor(user),
     dataId: user.dataId ?? user.nick,
     theme: parseCardTheme(user.theme),
     coverY: clampCoverY(user.coverY),
@@ -1413,7 +1413,7 @@ export async function handleChangeNick(request: Request): Promise<Response> {
   const body = nickChangeSchema.safeParse(await readJson(request));
   if (!body.success) return json({ error: "invalid" }, 400);
   if (!(await requirePassword(user, body.data.authKey))) return json({ error: "invalid_credentials" }, 401);
-  if (isShortHandle(body.data.nick) && !idPaid(user.plans)) return json({ error: "nick_short_pro" }, 402);
+  if (isShortHandle(body.data.nick) && !idPaidUser(user)) return json({ error: "nick_short_pro" }, 402);
   const next = await uniqueNick(body.data.nick);
   if (!next) return json({ error: "nick_taken" }, 409);
   if (next.toLowerCase() === user.nick.toLowerCase()) return json({ error: "invalid" }, 400);
@@ -1531,7 +1531,7 @@ export async function handlePublicCard(request: Request, nickParam: string): Pro
   // 19.12.2026: что видно на визитке - по тарифу AMR ID (Free / Pro / Бизнес)
   // владелец AMR (AMR_ADMINS) - всегда высший тариф
   const owner = adminNicks(process.env.AMR_ADMINS).includes(user.nick.toLowerCase().replace(/^@/, "")) || adminNicks(process.env.AMR_ADMINS).includes(user.nick.toLowerCase().replace(/^@/, "").replace(/\.amr$/, ""));
-  const paid = owner || idPaid(user.plans);
+  const paid = owner || idPaidUser(user);
   const tier = cardForPlan(toPublicContacts(user.contacts, listedByOwnerLabel(request)), parseCardTheme(new URL(request.url).searchParams.get("t") ?? user.theme), paid);
   const theme = tier.theme;
   const contacts = tier.contacts;
