@@ -98,6 +98,7 @@ export const PLAN_ORIGINS: Record<PlanApp, readonly string[]> = {
   cut: ["https://cut.amrsys.net", "https://cutting.amrsys.net"],
   safar: ["https://safar.amrsys.net"],
   "3d": ["https://3d.amrsys.net"],
+  id: [], // визитка AMR ID - тариф читает только сам AMR ID
 };
 
 export function adminNicks(raw: string | undefined): string[] {
