@@ -49,3 +49,16 @@ export function cardForPlan(contacts: PublicContact[], theme: CardTheme, paid: b
   const allowed = contacts.filter((c) => FREE_KINDS.has(c.kind)).slice(0, FREE_MAX_CONTACTS);
   return { contacts: allowed, theme: FREE_THEMES.has(theme) ? theme : "own", locked: contacts.length - allowed.length };
 }
+
+/** Заявка на оплату для бота: только то, что нужно владельцу AMR, чтобы связаться и выдать тариф. */
+export function payRequestPayload(
+  user: { nick: string; displayName?: string; otp?: { telegram?: { username?: string } }; contacts?: { kind: string; value: string }[] },
+  plan: "pro" | "business",
+  period: "month" | "year",
+): { action: "id_pay"; nick: string; name: string; plan: string; period: string; price: number; tg: string; phone: string } {
+  const card = (k: string) => user.contacts?.find((c) => c.kind === k)?.value?.trim() ?? "";
+  const tgRaw = user.otp?.telegram?.username || card("telegram");
+  const tg = (tgRaw.match(/(?:t\.me\/|@)?([A-Za-z0-9_]{5,32})\/?$/)?.[1] ?? "").slice(0, 32);
+  const phone = (card("whatsapp") || card("phone")).replace(/[^\d+]/g, "").slice(0, 16);
+  return { action: "id_pay", nick: user.nick, name: (user.displayName ?? "").slice(0, 60), plan, period, price: PRICES[plan][period], tg, phone };
+}

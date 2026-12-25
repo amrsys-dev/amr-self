@@ -43,6 +43,7 @@ import { Route as ApiMeOtpChannelRouteImport } from './routes/api/me/otp-channel
 import { Route as ApiMePhotoRouteImport } from './routes/api/me/photo'
 import { Route as ApiMeSavedRouteImport } from './routes/api/me/saved'
 import { Route as ApiMeSubsRouteImport } from './routes/api/me/subs'
+import { Route as ApiMePayRequestRouteImport } from './routes/api/me/pay-request'
 import { Route as ApiMeRecoveryCodesRouteImport } from './routes/api/me/recovery-codes'
 import { Route as ApiNickCheckRouteImport } from './routes/api/nick/check'
 import { Route as ApiNickSuggestRouteImport } from './routes/api/nick/suggest'
@@ -216,6 +217,11 @@ const ApiMeSubsRoute = ApiMeSubsRouteImport.update({
   path: '/api/me/subs',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiMePayRequestRoute = ApiMePayRequestRouteImport.update({
+  id: '/api/me/pay-request',
+  path: '/api/me/pay-request',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ApiMePhotoRoute = ApiMePhotoRouteImport.update({
   id: '/api/me/photo',
   path: '/api/me/photo',
@@ -291,6 +297,7 @@ export interface FileRoutesByFullPath {
   '/api/me/photo': typeof ApiMePhotoRoute
   '/api/me/saved': typeof ApiMeSavedRoute
   '/api/me/subs': typeof ApiMeSubsRoute
+  '/api/me/pay-request': typeof ApiMePayRequestRoute
   '/api/me/recovery-codes': typeof ApiMeRecoveryCodesRoute
   '/api/nick/check': typeof ApiNickCheckRoute
   '/api/nick/suggest': typeof ApiNickSuggestRoute
@@ -334,6 +341,7 @@ export interface FileRoutesByTo {
   '/api/me/photo': typeof ApiMePhotoRoute
   '/api/me/saved': typeof ApiMeSavedRoute
   '/api/me/subs': typeof ApiMeSubsRoute
+  '/api/me/pay-request': typeof ApiMePayRequestRoute
   '/api/me/recovery-codes': typeof ApiMeRecoveryCodesRoute
   '/api/nick/check': typeof ApiNickCheckRoute
   '/api/nick/suggest': typeof ApiNickSuggestRoute
@@ -378,6 +386,7 @@ export interface FileRoutesById {
   '/api/me/photo': typeof ApiMePhotoRoute
   '/api/me/saved': typeof ApiMeSavedRoute
   '/api/me/subs': typeof ApiMeSubsRoute
+  '/api/me/pay-request': typeof ApiMePayRequestRoute
   '/api/me/recovery-codes': typeof ApiMeRecoveryCodesRoute
   '/api/nick/check': typeof ApiNickCheckRoute
   '/api/nick/suggest': typeof ApiNickSuggestRoute
@@ -423,6 +432,7 @@ export interface FileRouteTypes {
     | '/api/me/photo'
     | '/api/me/saved'
     | '/api/me/subs'
+    | '/api/me/pay-request'
     | '/api/me/recovery-codes'
     | '/api/nick/check'
     | '/api/nick/suggest'
@@ -466,6 +476,7 @@ export interface FileRouteTypes {
     | '/api/me/photo'
     | '/api/me/saved'
     | '/api/me/subs'
+    | '/api/me/pay-request'
     | '/api/me/recovery-codes'
     | '/api/nick/check'
     | '/api/nick/suggest'
@@ -509,6 +520,7 @@ export interface FileRouteTypes {
     | '/api/me/photo'
     | '/api/me/saved'
     | '/api/me/subs'
+    | '/api/me/pay-request'
     | '/api/me/recovery-codes'
     | '/api/nick/check'
     | '/api/nick/suggest'
@@ -553,6 +565,7 @@ export interface RootRouteChildren {
   ApiMePhotoRoute: typeof ApiMePhotoRoute
   ApiMeSavedRoute: typeof ApiMeSavedRoute
   ApiMeSubsRoute: typeof ApiMeSubsRoute
+  ApiMePayRequestRoute: typeof ApiMePayRequestRoute
   ApiMeRecoveryCodesRoute: typeof ApiMeRecoveryCodesRoute
   ApiNickCheckRoute: typeof ApiNickCheckRoute
   ApiNickSuggestRoute: typeof ApiNickSuggestRoute
@@ -803,6 +816,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiMeSubsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/me/pay-request': {
+      id: '/api/me/pay-request'
+      path: '/api/me/pay-request'
+      fullPath: '/api/me/pay-request'
+      preLoaderRoute: typeof ApiMePayRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/api/me/recovery-codes': {
       id: '/api/me/recovery-codes'
       path: '/api/me/recovery-codes'
@@ -889,6 +909,7 @@ const rootRouteChildren: RootRouteChildren = {
   ApiMePhotoRoute: ApiMePhotoRoute,
   ApiMeSavedRoute: ApiMeSavedRoute,
   ApiMeSubsRoute: ApiMeSubsRoute,
+  ApiMePayRequestRoute: ApiMePayRequestRoute,
   ApiMeRecoveryCodesRoute: ApiMeRecoveryCodesRoute,
   ApiNickCheckRoute: ApiNickCheckRoute,
   ApiNickSuggestRoute: ApiNickSuggestRoute,

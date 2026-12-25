@@ -16,6 +16,19 @@ export function AdminPlans({ only }: { only?: string } = {}) {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
+    // заявка из бота (?admin=amrid&pay=ник): ник, тариф и срок уже заполнены
+    try {
+      const raw = only ? sessionStorage.getItem("amr.adminPay") : null;
+      if (raw) {
+        sessionStorage.removeItem("amr.adminPay");
+        const p = JSON.parse(raw) as { nick?: string; plan?: string; days?: string };
+        if (p.nick) setNick(p.nick);
+        if (p.plan) setPlan(p.plan);
+        if (p.days && ["30", "90", "365", "0"].includes(p.days)) setDays(p.days);
+      }
+    } catch {
+      /* нет хранилища - заполнит вручную */
+    }
     void api<{ admin?: boolean; apps?: Apps }>("/api/admin/plan").then((r) => {
       if (r.ok && r.data.admin && r.data.apps) setApps(r.data.apps);
     });
