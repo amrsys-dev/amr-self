@@ -36,12 +36,17 @@ const isAdminApp = (v: string | null): v is AdminAppId => ADMIN_APP_LIST.some(([
 
 /** ?admin=<приложение> из профиля другого приложения - запоминаем до входа и открываем пульт. */
 export const ADMIN_APP_KEY = "amr.adminApp";
+export const ADMIN_PAY_KEY = "amr.adminPay";
 export function takeAdminLink(): AdminAppId | null {
   try {
     const u = new URL(window.location.href);
     const q = u.searchParams.get("admin");
     if (isAdminApp(q)) {
       sessionStorage.setItem(ADMIN_APP_KEY, q);
+      // 25.12.2026 кнопка «Выдать в пульте» из заявки в боте: ник, тариф и срок уже заполнены
+      const pay = u.searchParams.get("pay");
+      if (pay) sessionStorage.setItem(ADMIN_PAY_KEY, JSON.stringify({ nick: pay, plan: u.searchParams.get("plan") ?? "pro", days: u.searchParams.get("days") ?? "30" }));
+      for (const k of ["pay", "plan", "days"]) u.searchParams.delete(k);
       u.searchParams.delete("admin");
       window.history.replaceState(null, "", u.pathname + u.search);
     }
@@ -146,16 +151,22 @@ function AppPage({ id, st }: { id: AdminAppId; st: Stats }) {
       </div>
     </div>
   ) : null;
-  if (id === "amrid")
+  if (id === "amrid") {
+    const v = st.plans?.id;
     return (
-      <div className="group">
-        <div className="lab">Аккаунты</div>
-        <div className="card adm-grid">
-          <Num n={st.amrid.users} l="аккаунтов" />
-          <Num n={st.amrid.sessions} l="активных входов" />
+      <>
+        <div className="group">
+          <div className="lab">Аккаунты</div>
+          <div className="card adm-grid">
+            <Num n={st.amrid.users} l="аккаунтов" />
+            <Num n={st.amrid.sessions} l="активных входов" />
+            {v ? <Num n={v.pro + v.business} l="визиток Pro и Бизнес" /> : null}
+          </div>
         </div>
-      </div>
+        <AdminPlans only="id" />
+      </>
     );
+  }
   if (id === "safar") return <SafarPage st={st} planCard={planCard} />;
   if (id === "hostel")
     return (

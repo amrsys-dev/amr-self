@@ -134,11 +134,22 @@ function SafarRow({ a, d, t, renew }: { a: (typeof APPS)[number]; d: SafarDriver
 function IdPlans({ subs, t, nick }: { subs: Sub[] | null; t: App["t"]; nick: string }) {
   const s = subs?.find((x) => x.app === "id");
   const paid = !!s && s.plan !== "free";
-  const pay = (name: string) => `https://t.me/amr_ecosystems?text=${encodeURIComponent(`${t("id_pay_msg")} ${name}. ${nick}`)}`;
-  const tiles: { id: "pro" | "business"; title: string; desc: string }[] = [
-    { id: "pro", title: t("id_pro_t"), desc: t("id_pro_d") },
-    { id: "business", title: t("id_biz_t"), desc: t("id_biz_d") },
+  const [busy, setBusy] = useState("");
+  const [note, setNote] = useState<{ ok: boolean; text: string } | null>(null);
+  const dm = (name: string) => `https://t.me/amr_ecosystems?text=${encodeURIComponent(`${t("id_pay_msg")} ${name}. ${nick}`)}`;
+  const tiles: { id: "pro" | "business"; title: string; desc: string; m: number; y: number }[] = [
+    { id: "pro", title: t("id_pro_t"), desc: t("id_pro_d"), m: 15, y: 99 },
+    { id: "business", title: t("id_biz_t"), desc: t("id_biz_d"), m: 49, y: 399 },
   ];
+  // 25.12.2026: одна кнопка - заявка уходит владельцу AMR через бота, человеку писать ничего не нужно
+  async function ask(plan: "pro" | "business", period: "month" | "year") {
+    setBusy(`${plan}:${period}`);
+    const r = await api<{ ok?: boolean }>("/api/me/pay-request", { method: "POST", body: JSON.stringify({ plan, period }) });
+    setBusy("");
+    if (r.ok) setNote({ ok: true, text: t("id_sent") });
+    else if (r.status === 429) setNote({ ok: true, text: t("id_sent_wait") });
+    else setNote({ ok: false, text: t("id_sent_err") });
+  }
   return (
     <div className="card id-plans">
       <div className="id-plans-hd">
@@ -150,16 +161,22 @@ function IdPlans({ subs, t, nick }: { subs: Sub[] | null; t: App["t"]; nick: str
           </small>
         </span>
       </div>
-      {tiles.map((x) => {
-        const on = s?.plan === x.id;
-        return (
-          <div key={x.id} className={`id-tile${on ? " on" : ""}`}>
-            <b>{x.title}</b>
-            <small>{x.desc}</small>
-            <a className={`btn sm${on ? "" : " p"}`} href={pay(x.id === "pro" ? "Pro" : "Business")} target="_blank" rel="noopener noreferrer">{t(on ? "subs_renew" : "id_get")}</a>
+      {tiles.map((x) => (
+        <div key={x.id} className={`id-tile${s?.plan === x.id && !s.trial ? " on" : ""}`}>
+          <b>{x.title}</b>
+          <small>{x.desc}</small>
+          <div className="id-pay">
+            <button type="button" className={`btn sm${x.id === "pro" ? " p" : ""}`} disabled={!!busy} onClick={() => void ask(x.id, "month")}>{t("id_month")} · {x.m} SAR</button>
+            <button type="button" className="btn sm" disabled={!!busy} onClick={() => void ask(x.id, "year")}>{t("id_year")} · {x.y} SAR</button>
           </div>
-        );
-      })}
+        </div>
+      ))}
+      {note ? (
+        <p className={note.ok ? "hint subs-on" : "err"} role="status">
+          {note.text}{" "}
+          {!note.ok ? <a href={dm("Pro")} target="_blank" rel="noopener noreferrer">@amr_ecosystems</a> : null}
+        </p>
+      ) : null}
     </div>
   );
 }
