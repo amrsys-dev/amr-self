@@ -4,7 +4,16 @@
  * Pro / Бизнес: короткий ник (3-5 знаков), все виды (Boosty, YouTube, сайт, ссылки…), без ограничения числа, все фоны, без надписи AMR.
  * Оплата пока лично через Telegram, подписку выдаёт администратор в пульте AMR ID.
  */
-import { planOf, type PlanRecord } from "../plans.ts";
+import type { PlanRecord } from "../plans.ts";
+
+// 26.12.2026: этот файл попадает и в телефон - не импортировать plans.ts целиком
+// (там серверный код с Buffer, из-за него приложение падало в чёрный экран).
+function planOf(plans: Record<string, PlanRecord> | undefined, app: "id", nowMs: number): { plan: string; until?: number; trial?: boolean } {
+  const p = plans?.[app];
+  if (!p || !["pro", "business"].includes(p.plan)) return { plan: "free" };
+  if (p.until && p.until <= nowMs) return { plan: "free" };
+  return { plan: p.plan, ...(p.until ? { until: p.until } : {}), ...(p.trial ? { trial: true } : {}) };
+}
 import type { CardTheme, ContactKind, PublicContact } from "./visibility.ts";
 
 export const FREE_KINDS: ReadonlySet<ContactKind> = new Set(["phone", "telegram", "whatsapp", "email", "instagram", "tiktok", "facebook"]);
